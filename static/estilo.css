@@ -1,0 +1,93 @@
+/* estilos.css - ARQUIVO ÚNICO DE ESTILOS */
+
+/* Estilos gerais */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Cabeçalho */
+.topo {
+    background-color: #CCE5FF;
+    padding: 20px;
+    text-align: center;
+    color: #333;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Área principal */
+.area-principal {
+    background-color: #E0FFE0;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: calc(100vh - 93px);
+}
+
+/* Formulários */
+.area-principal form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+}
+
+.area-principal label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.area-principal input {
+    display: block;
+    margin-bottom: 15px;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Botões e links de menu */
+.area-principal button,
+.botao-menu {
+    display: block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+.area-principal button:hover,
+.botao-menu:hover {
+    background-color: #45a049;
+}
+
+/* Mensagens de resposta */
+#resposta {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Navegação do menu */
+.area-principal nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

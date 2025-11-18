@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado do Cadastro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        .card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+        .sucesso { border-top: 6px solid #10b981; }
+        .erro { border-top: 6px solid #ef4444; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- Determina a cor do card com base no tipo_mensagem -->
+    <div class="card {% if tipo_mensagem == 'sucesso' %}sucesso{% else %}erro{% endif %}">
+        
+        <h1 class="text-3xl font-bold mb-4 text-center text-gray-800">
+            {% if tipo_mensagem == 'sucesso' %}
+                Cadastro Realizado!
+            {% else %}
+                Ocorreu um Erro
+            {% endif %}
+        </h1>
+        
+        <!-- Mensagem de feedback principal -->
+        <div class="p-4 rounded-lg text-center mb-6 
+             {% if tipo_mensagem == 'sucesso' %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+            <p class="font-semibold">{{ mensagem }}</p>
+        </div>
+
+        <h2 class="text-xl font-semibold mb-3 text-gray-700">Dados Enviados:</h2>
+        
+        <ul class="space-y-2 text-gray-600 text-sm bg-gray-50 p-4 rounded-lg">
+            <li><span class="font-medium">Nome:</span> {{ nome }}</li>
+            <li><span class="font-medium">E-mail:</span> {{ email }}</li>
+            <li><span class="font-medium">Cidade:</span> {{ cidade }}</li>
+            <li><span class="font-medium">Estado:</span> {{ estado }}</li>
+        </ul>
+
+        <a href="/cadastrar" class="mt-6 block w-full text-center py-2 px-4 rounded-lg text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition duration-150">
+            Cadastrar Novo Cliente
+        </a>
+        <a href="/menu" class="mt-3 block w-full text-center py-2 px-4 rounded-lg text-sm font-medium text-gray-600 border border-gray-300 hover:bg-gray-100 transition duration-150">
+            Voltar ao Menu Principal
+        </a>
+    </div>
+</body>
+</html>

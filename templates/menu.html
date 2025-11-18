@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Principal - CRUD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <header class="topo">
+        <h1>Menu de Opções</h1>
+    </header>
+
+    <main class="area-principal">
+        <nav>
+            <a href="{{ url_for('pagina_cadastro') }}" class="botao-menu">Cadastrar</a>
+            <a href="{{ url_for('pagina_consulta') }}" class="botao-menu">Consultar</a>
+            <a href="{{ url_for('pagina_alteracao') }}" class="botao-menu">Alterar</a>
+            <a href="{{ url_for('pagina_exclusao') }}" class="botao-menu">Excluir</a>
+        </nav>
+    </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alterar Cliente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="bg-white p-8 md:p-10 rounded-xl shadow-2xl w-full max-w-3xl text-center">
+        <h1 class="text-3xl font-extrabold text-gray-900 mb-4">
+            Alteração de Dados de Cliente
+        </h1>
+        <p class="text-gray-500 mb-8">
+            Nesta página, você buscaria um cliente e apresentaria um formulário preenchido para edição.
+            (Implementação futura de busca e formulário de UPDATE)
+        </p>
+
+        <a href="{{ url_for('menu') }}" class="inline-flex items-center py-3 px-6 bg-yellow-500 text-gray-900 rounded-lg font-medium hover:bg-yellow-600 transition duration-200">
+            &larr; Voltar ao Menu
+        </a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Barbearia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <div class="topo">
+        <h1>Sistema de Login</h1>
+    </div>
+
+    <div class="area-principal">
+        <form id="formulario" action="/autenticar" method="POST">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+            
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+            
+            <button type="submit">Entrar</button>
+        </form>
+        <p id="resposta"></p>
+    </div>
+
+    <script>
+        const form = document.getElementById('formulario');
+        const respostaElemento = document.getElementById('resposta');
+
+        form.addEventListener('submit', function(evento) {
+            evento.preventDefault();
+            const dados = new FormData(form);
+
+            fetch('/autenticar', {
+                method: 'POST',
+                body: dados
+            })
+            .then(response => response.json())
+            .then(resultado => {
+                if (resultado.status === 'sucesso') {
+                    respostaElemento.textContent = 'Login bem-sucedido! Redirecionando...';
+                    respostaElemento.style.color = 'green';
+                    window.location.href = resultado.redirect_url;
+                } else {
+                    respostaElemento.textContent = resultado.mensagem;
+                    respostaElemento.style.color = 'red';
+                }
+            })
+            .catch(error => {
+                console.error('Erro de conexão:', error);
+                respostaElemento.textContent = 'Erro ao conectar com o servidor.';
+                respostaElemento.style.color = 'red';
+            });
+        });
+    </script>
+</body>
+</html>
